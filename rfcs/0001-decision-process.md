@@ -1,7 +1,7 @@
 # RFC 0001: Decision process
 
 - **Author:** @gabiudrescu
-- **Pull request:** #
+- **Pull request:** #1
 - **Status:** Proposed
 
 ## Summary
