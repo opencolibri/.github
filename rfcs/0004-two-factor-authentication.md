@@ -1,7 +1,7 @@
 # RFC 0004: Two-factor authentication
 
 - **Author:** @gabiudrescu
-- **Pull request:** #
+- **Pull request:** #8
 - **Status:** Proposed
 
 ## Summary
