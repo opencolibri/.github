@@ -1,0 +1,5 @@
+# Repos whose AGENTS.md carries the shared block. The starter-* split repos are left out:
+# the split job overwrites them from colibri-starter.
+opencolibri/colibri-starter
+opencolibri/starter
+opencolibri/starter-skeleton

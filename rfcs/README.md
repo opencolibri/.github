@@ -16,3 +16,4 @@ A small change inside one repo needs no RFC: open a pull request in that repo.
 | RFC | Title | Status | Decided on |
 |---|---|---|---|
 | [0001](0001-decision-process.md) | Decision process | Proposed | - |
+| [0003](0003-agent-rules.md) | Agent rules | Proposed | - |

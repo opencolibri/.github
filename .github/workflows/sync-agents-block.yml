@@ -1,0 +1,22 @@
+name: Sync the shared AGENTS.md block
+
+on:
+    push:
+        branches: [main]
+        paths: [AGENTS.md, scripts/agents-block-repos.txt]
+    workflow_dispatch:
+
+jobs:
+    sync:
+        runs-on: ubuntu-latest
+        steps:
+            -   uses: actions/checkout@v4
+            -   name: Open a pull request in each repo whose block differs
+                env:
+                    # Which token this is stays open in RFC 0003.
+                    GH_TOKEN: ${{ secrets.AGENTS_SYNC_TOKEN }}
+                run: |
+                    git config --global user.name "opencolibri-sync"
+                    git config --global user.email "opencolibri-sync@users.noreply.github.com"
+                    gh auth setup-git
+                    scripts/sync-agents-block.sh
