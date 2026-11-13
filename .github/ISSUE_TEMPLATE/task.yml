@@ -1,0 +1,23 @@
+name: Task or bug
+description: Something to fix or to build. Anybody should be able to pick it up without a call.
+labels: [needs-triage]
+body:
+    -   type: textarea
+        id: problem
+        attributes:
+            label: Problem
+            description: What goes wrong or what is missing, with one real example (a link, a command and its output, a screenshot).
+        validations:
+            required: true
+    -   type: textarea
+        id: known
+        attributes:
+            label: What we know
+            description: What you already checked, and what is still unknown.
+    -   type: textarea
+        id: done
+        attributes:
+            label: Done when
+            description: The check that tells everybody the work is finished.
+        validations:
+            required: true
