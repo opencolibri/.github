@@ -1,7 +1,7 @@
 # RFC 0002: Pragmatic domain modeling
 
 - **Author:** @Prometee
-- **Pull request:** #
+- **Pull request:** #12
 - **Status:** Proposed
 
 ## Summary
