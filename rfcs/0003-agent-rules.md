@@ -1,7 +1,7 @@
 # RFC 0003: Agent rules
 
 - **Author:** @gabiudrescu
-- **Pull request:** #
+- **Pull request:** #2
 - **Status:** Proposed
 
 ## Summary
