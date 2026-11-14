@@ -6,7 +6,7 @@
 
 ## Summary
 
-Every member of `opencolibri` keeps two-factor authentication (2FA) on in their GitHub account, and every account outside GitHub that publishes our code does too. Today this is a strong recommendation; we turn on the org setting that enforces it when the revisit condition below happens.
+Every member of `opencolibri` keeps two-factor authentication (2FA) on in their GitHub account, and every account outside GitHub that publishes our code does too. We enforce it now: an owner turns on the org setting "Require two-factor authentication".
 
 ## Problem
 
@@ -14,18 +14,20 @@ Every member of the org is an admin. One stolen password is enough to push to `m
 
 ## Proposal
 
-1. Each member keeps 2FA on for their GitHub account. A passkey or an authenticator app is better than SMS.
-2. Each account that publishes our code keeps 2FA on too: Packagist, and any other service that releases our packages.
-3. A new member turns on 2FA before they get access.
+1. An owner turns on the org setting "Require two-factor authentication" now. Nobody loses access today: all members have 2FA on (checked on 13.11.2026).
+2. Each member keeps 2FA on for their GitHub account. A passkey or an authenticator app is better than SMS.
+3. Each account that publishes our code keeps 2FA on too: Packagist, and any other service that releases our packages.
+4. A new member turns on 2FA before they get access. With the setting on, GitHub blocks the org resources for a member without 2FA until they turn it on.
 
 ## Drawbacks and alternatives
 
-- **Enforce it now in the org settings.** GitHub then removes every member without 2FA at once. Today nobody would go: all members have 2FA on (checked on 13.11.2026). We still start with a recommendation, so that no new contributor loses access by surprise.
-- **Do nothing.** Cheap today, because everybody already uses 2FA. The risk comes with the first member who does not.
+- **Recommend it, and enforce it later.** Cheap today, because everybody already uses 2FA. But the setting then waits for somebody to remember it, and the risk comes with the first member who does not use 2FA.
+- **Do nothing.** Same risk, with no rule at all.
+- **Drawback of the setting:** a new contributor without 2FA cannot reach the org repos until they turn it on. An outside collaborator without 2FA loses access to the org repos: [GitHub docs](https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/requiring-two-factor-authentication-in-your-organization).
 
 ## Revisit if
 
-A member without 2FA joins the org, or the org gives write access to people who are not admins. Then we turn on the org setting.
+Never. The setting stays on, with no condition that turns it off.
 
 ## Prior art
 
@@ -33,4 +35,4 @@ A member without 2FA joins the org, or the org gives write access to people who 
 
 ## Grilling
 
-- **Ask or require?** Ask and strongly recommend, since all members already use 2FA.
+- **Ask or require?** Require, and turn the setting on now. All members already use 2FA, so nobody loses access today.
