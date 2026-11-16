@@ -6,7 +6,7 @@
 
 ## Summary
 
-OpenColibri does not require every repository or package to use Domain-Driven Design (DDD). Use domain modeling where code owns meaningful business rules; keep integration, workflow, configuration, and content code simple when it does not.
+OpenColibri does not require every repository or package to use Domain-Driven Design (DDD). Use domain modeling where code owns meaningful business rules; keep integration, workflow, configuration, and content code simple when it does not. Where useful, document a package's scope and vocabulary close to its code without requiring full DDD.
 
 ## Problem
 
@@ -28,6 +28,9 @@ The seven packages in [`colibri-starter/src/`](https://github.com/opencolibri/co
    - **Themes:** theme assets and setup tasks.
    - **Upsun:** deployment configuration and related tasks.
 5. **Make domain boundaries explicit when they emerge.** If a package starts owning durable business rules, contributors should name the domain concepts and explain the boundary in the relevant design or pull request. They may organize that code around the domain, but no particular directory layout or full DDD stack is mandated.
+6. **Keep useful context near the code.** Where it adds clarity, maintain a lightweight `context.md` in the package, close to its code. Describe what the package owns and does not own, and define the terms contributors need to use consistently. Keep it proportional to the package and update it as its responsibilities or vocabulary change; it does not imply a bounded context or require tactical DDD.
+
+Packages may exclude `context.md` from Composer distribution archives by marking its repository-relative path with `export-ignore` in `.gitattributes`, provided the archive generator honors that attribute. This does not necessarily exclude it from Composer installations made from source, which can include the repository files.
 
 This is a rule about choosing the simplest structure that protects the behavior we own. It does not prohibit DDD, nor does it require refactoring existing packages to adopt or reject it.
 
@@ -51,3 +54,4 @@ Revisit this RFC when an OpenColibri package becomes the source of truth for sub
 - **Does “no DDD requirement” mean “do not use DDD”?** No. The proposal now says to use it where meaningful business rules justify it.
 - **Are the seven Composer packages bounded contexts?** Not by default. The proposal distinguishes current distribution/capability boundaries from domain boundaries.
 - **Does this require a refactor of `colibri-starter`?** No. The rule guides future choices and does not require changing existing code.
+- **Does a package `context.md` require DDD or disappear from every Composer installation?** No. It is a lightweight aid where useful; `export-ignore` can exclude it from distribution archives that honor the attribute, but source installations may still contain it.
