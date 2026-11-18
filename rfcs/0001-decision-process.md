@@ -19,6 +19,7 @@ The org has no written way to decide. On 13.11.2026 a Slack thread asked "Do we 
 3. **An objection carries a reason.** A maintainer objects with a comment that says what is wrong and what would fix it. A "no" with no reason does not stop the clock.
 4. **An objection stops the clock.** The author and the maintainer who objects talk in the pull request. When they agree, the author updates the proposal and the 7 days start again.
 5. **A change of mind is a new RFC.** An RFC that passed stays in force until a later RFC replaces it.
+6. **A vote is the last resort.** When an objection stays open for two weeks with no agreement, any maintainer may call a vote in the pull request. The vote runs 7 days, and the RFC passes when more maintainers vote for it than against it. No maintainer has a special role: a repo has no lead who decides.
 
 A maintainer is a member of the `opencolibri` GitHub org.
 
@@ -26,17 +27,12 @@ A maintainer is a member of the `opencolibri` GitHub org.
 
 - **7 days is slow.** An RFC waits a week, even when nobody objects. Only RFCs wait: a pull request of code keeps the fast review of its repo.
 - **72 hours, as at Apache.** Fast, but short for volunteers with jobs, trips and holidays: a pull request opened on Friday ends its window on Monday. The review of #1 asked for more time.
-- **A lead decides.** Faster, but every decision then waits for one person.
+- **A lead per repo breaks the tie.** Faster, but it gives some maintainers a status the others do not have. The review of #1 asked for consensus between equals.
 - **A vote on each RFC.** Clear, but slow, and most proposals do not need it.
 
 ## Revisit if
 
-- An objection stays open for more than two weeks with no agreement. That case needs a tie-break, and this RFC does not give one yet.
 - On 17.02.2027, three months after the window became 7 days, the maintainers check whether 7 days slows the org down, and shorten it if so.
-
-## Unresolved questions
-
-- What breaks a tie when an objection cannot be settled: a majority vote of the maintainers, or the lead of the repo?
 
 ## Prior art
 
@@ -48,4 +44,5 @@ The draft went through a grilling session with an AI agent. These questions chan
 
 - **Who decides: the lead, or the group?** The first draft let the lead decide. The answer: the decision process is itself an RFC, and lazy consensus applies until it passes.
 - **How long is the window: 7 days or 72 hours?** The agent proposed 7 days for volunteers. The first answer was 72 hours, as at Apache. The review of #1 moved it to 7 days for RFCs only.
+- **Who breaks a tie: a vote, or the lead of the repo?** The draft left it open. The review of #1 settled it: a maintainer vote after two weeks, and no leads.
 - **One file per RFC, or one decision table?** One file per RFC, so each debate has its own pull request.
