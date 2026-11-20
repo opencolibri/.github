@@ -13,6 +13,8 @@ contributors maintain them together, so a store can build on them and still get 
 The maintenance burden becomes a team effort.
 
 The packages extend and augment existing e‑commerce platforms and packages, and follow their releases.
+We build OpenColibri to strengthen the ecosystems we contribute to, not to stand against anyone: we focus on what
+we bring to the community, rather than on what we disagree with.
 
 ## Why we need it
 
