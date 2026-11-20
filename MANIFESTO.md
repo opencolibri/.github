@@ -63,7 +63,11 @@ Every package hosted by OpenColibri commits to these rules.
    before it is released.
 10. **Responsible security.** Vulnerabilities are reported privately and fixed before they are disclosed, so stores
     can update first.
-11. **Decided together.** A change to these rules is a pull request in this repo, decided by the process of
+11. **Alongside the platforms.** Existing alternatives to the commercial edition of a platform (Sylius Plus, Adobe
+    Commerce, Odoo Enterprise…) stay with their authors: we do not move them here. A package that starts here keeps its
+    place, even if the platform later releases an equivalent: the first project to exist stays, and we do not move or
+    remove it because of a later one.
+12. **Decided together.** A change to these rules is a pull request in this repo, decided by the process of
     [RFC 0001](rfcs/0001-decision-process.md).
 
 ## How to take part
