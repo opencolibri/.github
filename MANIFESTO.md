@@ -1,7 +1,8 @@
 # The OpenColibri manifesto
 
-> **Draft.** A skeleton to debate, not the final text. Each section says what it should answer; the open questions at
-> the end are the points we have to settle before it passes.
+> **Draft.** A skeleton to debate, not the final text. The open questions it leaves are listed in
+> [#19](https://github.com/opencolibri/.github/issues/19), and the facts on where we start from are gathered in
+> [#16](https://github.com/opencolibri/.github/issues/16).
 
 ## What OpenColibri is
 
@@ -30,15 +31,6 @@ package instead of several variations of the same thing saves every agency time,
 maintenance and new features instead.
 
 In OpenColibri, the people who maintain a package make the decisions about it.
-
-## Where we start from
-
-<!-- TODO: describe the situation with facts a reader can check, in a neutral tone. Research in #16.
-Candidates:
-- plugins that stopped at a major version of the platform or framework they extend;
-- plugins with a single maintainer;
-- the time a store waits for a fix on a plugin it cannot take over.
-Name situations, not people or companies. -->
 
 ## Our ground rules
 
@@ -78,14 +70,3 @@ A partner's logo on the site means it shares the work of maintaining the package
 
 <!-- TODO: what a partner commits to (maintainer time? reviews? a package?), what a contributor can do, and who to
 contact. Partners decide on their logo with this section in hand. Research in #17. -->
-
-## Open questions
-
-- **How do we accept a package?** How many partners must share the need, and who decides? Does a package that joins
-  from elsewhere need to run in production first?
-- **Minimum number of maintainers**, and from how many companies, before a package is listed?
-- **When a package is no longer maintained**: archived, handed over, or kept read‑only with a notice?
-- **Who runs the organization?** The bus factor applies to OpenColibri too: do we commit that no single company holds
-  the admin accounts and the decisions of the org?
-- **What does OpenColibri give its maintainers?** Reviews, shared CI, visibility, funding? Supporting them, not only
-  thanking them.
