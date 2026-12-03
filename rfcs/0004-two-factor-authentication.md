@@ -10,7 +10,7 @@ Every member of `opencolibri` keeps two-factor authentication (2FA) on in their 
 
 ## Problem
 
-Every member of the org is an admin. One stolen password is enough to push to `main` of `colibri-starter`, which has no branch protection, and from there to every shop that installs our packages. GitHub does not require 2FA in the org today (org setting "Require two-factor authentication": off).
+Every member of the org is an admin. One stolen password is enough to push to `main` of `starter`, which has no branch protection, and from there to every shop that installs our packages. GitHub does not require 2FA in the org today (org setting "Require two-factor authentication": off).
 
 ## Proposal
 
