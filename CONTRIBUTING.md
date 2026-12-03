@@ -6,8 +6,7 @@ Thank you for helping. This page applies to every OpenColibri repo that has no `
 
 | You want to… | Go to |
 |---|---|
-| Report a bug or propose a change in a package | An issue in [`colibri-starter`](https://github.com/opencolibri/colibri-starter). The `starter-*` repos are read-only copies: issues and pull requests there are not merged |
-| Change the website or the docs site | [`starter`](https://github.com/opencolibri/starter) |
+| Report a bug or propose a change in a package, the website or the docs site | An issue in [`starter`](https://github.com/opencolibri/starter). The `starter-*` package repos are read-only copies: issues and pull requests there are not merged |
 | Change the project template | [`starter-skeleton`](https://github.com/opencolibri/starter-skeleton) |
 | Propose a rule or a process for the whole org | An RFC in this repo: see [`rfcs/README.md`](rfcs/README.md) |
 
@@ -30,7 +29,7 @@ A maintainer sorts each new issue with one label:
 1. Fork the repo, or branch if you are a maintainer.
 2. Make one change per pull request.
 3. Write the commit subject as a conventional prefix and one sentence: `feat: Add Romanian to the language switch`, `fix(ci): Ignore the advisories of the Symfony packages`.
-4. Run the checks that the repo's CI runs. For `colibri-starter`, the guide is in [`docs/contributing/`](https://github.com/opencolibri/colibri-starter/tree/main/docs/contributing).
+4. Run the checks that the repo's CI runs. For `starter`, the guide is in [`docs/contributing/`](https://github.com/opencolibri/starter/tree/main/docs/contributing).
 5. Open the pull request. Say what changed and why; add a screenshot when it is visible.
 
 Commits and pull requests carry the name of the human author only, with no AI attribution line.

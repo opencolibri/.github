@@ -22,6 +22,6 @@ Before you write code, write your plan in a comment on the issue: what you chang
 
 ## 4. Open a pull request
 
-Clone [`colibri-starter`](https://github.com/opencolibri/colibri-starter) for a package, or the repo of the issue. Its `AGENTS.md` and `docs/contributing/` tell you, and your agent, how to run it. Then follow [CONTRIBUTING.md](CONTRIBUTING.md).
+Clone [`starter`](https://github.com/opencolibri/starter) for a package, or the repo of the issue. Its `AGENTS.md` and `docs/contributing/` tell you, and your agent, how to run it. Then follow [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Stuck? Ask in the issue. A question there helps the next person too.
