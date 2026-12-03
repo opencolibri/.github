@@ -2,7 +2,7 @@
 
 - **Author:** @gabiudrescu
 - **Pull request:** #9
-- **Status:** Proposed
+- **Status:** Passed on 2026-11-17
 
 ## Summary
 
