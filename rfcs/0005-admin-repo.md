@@ -10,7 +10,7 @@ We create a private repo, `opencolibri/admin`, for the work that only admins do:
 
 ## Problem
 
-The org depends on accounts that nobody has written down. Example: `colibri-starter` holds two secrets, `SPLIT_TOKEN` and `DOCS_DISPATCH_TOKEN`. Each is a token of one person's account, and the repo does not say whose. If that person leaves or the token expires, the split and the docs build stop, and nobody knows where to look.
+The org depends on accounts that nobody has written down. Example: `starter` holds the secret `SPLIT_TOKEN`. It is a token of one person's account, and the repo does not say whose. If that person leaves or the token expires, the split stops, and nobody knows where to look.
 
 Admin tasks have no home either. Example: the 7 read-only `starter-*` repos have issues on, so a person can file an issue there that nobody reads. Turning that off is an admin decision, too small for an RFC and wrong for a public repo of code.
 
