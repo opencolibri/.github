@@ -21,3 +21,4 @@ No package depends on a single company or a single person, so stores can build o
 ## Learn more
 
 - Website: [opencolibri.org](https://opencolibri.org)
+- Manifesto: [The OpenColibri manifesto](https://github.com/opencolibri/.github/blob/main/MANIFESTO.md) (draft)
