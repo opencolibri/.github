@@ -61,7 +61,8 @@ Every package hosted by OpenColibri commits to these rules.
     Commerce, Odoo Enterprise…) stay with their authors: we do not move them here. A package that starts here keeps its
     place, even if the platform later releases an equivalent: the first project to exist stays, and we do not move or
     remove it because of a later one.
-12. **Decided together.** A change to these rules is a pull request in this repo, decided by the process of
+12. **Decided together.** A change to these rules is a pull request in
+    [`opencolibri/.github`](https://github.com/opencolibri/.github), decided by the process of
     [RFC 0001](rfcs/0001-decision-process.md).
 
 ## How to take part
