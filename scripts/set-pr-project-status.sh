@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Adds pull requests to the opencolibri project board and sets their Status:
-# "In Progress" while a pull request is a draft, "In Review" once it is ready for review.
+# "In Progress" while a pull request is a draft, "In Review" once it is ready for review,
+# "Done" once it is merged or closed.
 #
 # Usage:
-#   scripts/set-pr-project-status.sh <pr-node-id> <true|false>   # one pull request (node id, draft)
+#   scripts/set-pr-project-status.sh <pr-node-id> <true|false|closed>   # one pull request (node id, draft or closed)
 #   scripts/set-pr-project-status.sh --all-open                  # every open pull request of the org
 #
 # Needs: GH_TOKEN with read & write access to the org projects and read access to the pull requests.
@@ -13,6 +14,7 @@ ORG="${ORG:-opencolibri}"
 PROJECT_NUMBER="${PROJECT_NUMBER:-1}"
 DRAFT_STATUS="${DRAFT_STATUS:-In Progress}"
 READY_STATUS="${READY_STATUS:-In Review}"
+CLOSED_STATUS="${CLOSED_STATUS:-Done}"
 
 project="$(gh api graphql -f org="$ORG" -F number="$PROJECT_NUMBER" -f query='
     query($org: String!, $number: Int!) {
@@ -36,15 +38,20 @@ option_id() {
 }
 draft_option="$(option_id "$DRAFT_STATUS")"
 ready_option="$(option_id "$READY_STATUS")"
+closed_option="$(option_id "$CLOSED_STATUS")"
 
 set_status() {
-    local pr_id="$1" draft="$2" item_id option
+    local pr_id="$1" state="$2" item_id option name
     # Returns the existing item when the pull request is already on the board.
     item_id="$(gh api graphql -f project="$project_id" -f content="$pr_id" -f query='
         mutation($project: ID!, $content: ID!) {
             addProjectV2ItemById(input: {projectId: $project, contentId: $content}) { item { id } }
         }' --jq '.data.addProjectV2ItemById.item.id')"
-    if [ "$draft" = true ]; then option="$draft_option"; else option="$ready_option"; fi
+    case "$state" in
+        true) option="$draft_option" name="$DRAFT_STATUS" ;;
+        closed) option="$closed_option" name="$CLOSED_STATUS" ;;
+        *) option="$ready_option" name="$READY_STATUS" ;;
+    esac
     gh api graphql -f project="$project_id" -f item="$item_id" -f field="$field_id" -f option="$option" -f query='
         mutation($project: ID!, $item: ID!, $field: ID!, $option: String!) {
             updateProjectV2ItemFieldValue(input: {
@@ -52,7 +59,7 @@ set_status() {
                 value: {singleSelectOptionId: $option}
             }) { projectV2Item { id } }
         }' > /dev/null
-    echo "$pr_id: $([ "$draft" = true ] && echo "$DRAFT_STATUS" || echo "$READY_STATUS")"
+    echo "$pr_id: $name"
 }
 
 if [ "${1:-}" = --all-open ]; then
@@ -65,6 +72,6 @@ if [ "${1:-}" = --all-open ]; then
         }' --jq '.data.search.nodes[] | "\(.id) \(.isDraft)"' |
     while read -r pr_id draft; do set_status "$pr_id" "$draft"; done
 else
-    [ $# -eq 2 ] || { echo "Usage: $0 <pr-node-id> <true|false> | --all-open" >&2; exit 1; }
+    [ $# -eq 2 ] || { echo "Usage: $0 <pr-node-id> <true|false|closed> | --all-open" >&2; exit 1; }
     set_status "$1" "$2"
 fi
