@@ -1,8 +1,9 @@
 # Puts pull requests on the opencolibri project board (https://github.com/orgs/opencolibri/projects/1):
 # "In Progress" while a pull request is a draft, "In Review" once it is ready for review.
 #
-# Each repo calls it from .github/workflows/project-board.yml (copy workflow-templates/project-board.yml).
-# Run it by hand (workflow_dispatch) to put every open pull request of the org on the board.
+# Run it by hand to put every open pull request of the org on the board. Each repo moves its own
+# pull requests with .github/workflows/project-board.yml (copy workflow-templates/project-board.yml):
+# calling this workflow from another repo ended in a startup_failure, so the repos do not reuse it.
 #
 # Needs the variable PROJECT_APP_CLIENT_ID and the secret PROJECT_APP_PRIVATE_KEY of the GitHub App
 # opencolibri-project-board ("Organization projects: read and write", "Pull requests: read"): set on the org
@@ -10,7 +11,6 @@
 name: Project board status
 
 on:
-    workflow_call:
     workflow_dispatch:
 
 permissions: {}
@@ -25,20 +25,12 @@ jobs:
                     client-id: ${{ vars.PROJECT_APP_CLIENT_ID }}
                     private-key: ${{ secrets.PROJECT_APP_PRIVATE_KEY }}
                     owner: opencolibri
-            # The script comes from this repo, not from the repo of the pull request: no pull request code runs.
             -   uses: actions/checkout@v4
                 with:
                     repository: opencolibri/.github
                     sparse-checkout: scripts
                     persist-credentials: false
-            -   name: Set the Status of the pull request
+            -   name: Set the Status of every open pull request
                 env:
                     GH_TOKEN: ${{ steps.token.outputs.token }}
-                    PR_ID: ${{ github.event.pull_request.node_id }}
-                    PR_DRAFT: ${{ github.event.pull_request.draft }}
-                run: |
-                    if [ -n "$PR_ID" ]; then
-                        scripts/set-pr-project-status.sh "$PR_ID" "$PR_DRAFT"
-                    else
-                        scripts/set-pr-project-status.sh --all-open
-                    fi
+                run: scripts/set-pr-project-status.sh --all-open
