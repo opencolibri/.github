@@ -1,0 +1,37 @@
+# Puts the open issues of every opencolibri repo on the project board (https://github.com/orgs/opencolibri/projects/1)
+# in "Todo". Issues already on the board keep their Status.
+#
+# Each repo adds its new issues with .github/workflows/project-board.yml (copy workflow-templates/project-board.yml);
+# this scheduled run catches the repos without it and the issues opened before it. The project's built-in
+# "Auto-add to project" workflow covers one repo only on GitHub Free.
+#
+# Needs the variable PROJECT_APP_CLIENT_ID and the secret PROJECT_APP_PRIVATE_KEY of the GitHub App
+# opencolibri-project-board ("Organization projects: read and write", "Issues: read").
+name: Project board issues
+
+on:
+    schedule:
+        -   cron: '17 * * * *'
+    workflow_dispatch:
+
+permissions: {}
+
+jobs:
+    issues:
+        runs-on: ubuntu-latest
+        steps:
+            -   id: token
+                uses: actions/create-github-app-token@v3
+                with:
+                    client-id: ${{ vars.PROJECT_APP_CLIENT_ID }}
+                    private-key: ${{ secrets.PROJECT_APP_PRIVATE_KEY }}
+                    owner: opencolibri
+            -   uses: actions/checkout@v4
+                with:
+                    repository: opencolibri/.github
+                    sparse-checkout: scripts
+                    persist-credentials: false
+            -   name: Put every open issue that is not on the board in Todo
+                env:
+                    GH_TOKEN: ${{ steps.token.outputs.token }}
+                run: scripts/set-pr-project-status.sh --all-open-issues

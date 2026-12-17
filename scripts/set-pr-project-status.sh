@@ -2,12 +2,15 @@
 # Adds pull requests to the opencolibri project board and sets their Status:
 # "In Progress" while a pull request is a draft, "In Review" once it is ready for review,
 # "Done" once it is merged or closed.
+# Adds issues to the board with the Status "Todo".
 #
 # Usage:
 #   scripts/set-pr-project-status.sh <pr-node-id> <true|false|closed>   # one pull request (node id, draft or closed)
 #   scripts/set-pr-project-status.sh --all-open                  # every open pull request of the org
+#   scripts/set-pr-project-status.sh --issue <issue-node-id>     # one issue, set to "Todo"
+#   scripts/set-pr-project-status.sh --all-open-issues           # every open issue of the org not on the board yet
 #
-# Needs: GH_TOKEN with read & write access to the org projects and read access to the pull requests.
+# Needs: GH_TOKEN with read & write access to the org projects and read access to the pull requests and issues.
 set -euo pipefail
 
 ORG="${ORG:-opencolibri}"
@@ -15,6 +18,7 @@ PROJECT_NUMBER="${PROJECT_NUMBER:-1}"
 DRAFT_STATUS="${DRAFT_STATUS:-In Progress}"
 READY_STATUS="${READY_STATUS:-In Review}"
 CLOSED_STATUS="${CLOSED_STATUS:-Done}"
+ISSUE_STATUS="${ISSUE_STATUS:-Todo}"
 
 project="$(gh api graphql -f org="$ORG" -F number="$PROJECT_NUMBER" -f query='
     query($org: String!, $number: Int!) {
@@ -36,22 +40,15 @@ option_id() {
     [ -n "$id" ] || { echo "No \"$1\" option in the Status field of project $PROJECT_NUMBER" >&2; exit 1; }
     echo "$id"
 }
-draft_option="$(option_id "$DRAFT_STATUS")"
-ready_option="$(option_id "$READY_STATUS")"
-closed_option="$(option_id "$CLOSED_STATUS")"
 
-set_status() {
-    local pr_id="$1" state="$2" item_id option name
-    # Returns the existing item when the pull request is already on the board.
-    item_id="$(gh api graphql -f project="$project_id" -f content="$pr_id" -f query='
+# Adds the pull request or issue to the board (returns the existing item when it is already there)
+# and sets its Status option.
+add_with_status() {
+    local content_id="$1" option="$2" name="$3" item_id
+    item_id="$(gh api graphql -f project="$project_id" -f content="$content_id" -f query='
         mutation($project: ID!, $content: ID!) {
             addProjectV2ItemById(input: {projectId: $project, contentId: $content}) { item { id } }
         }' --jq '.data.addProjectV2ItemById.item.id')"
-    case "$state" in
-        true) option="$draft_option" name="$DRAFT_STATUS" ;;
-        closed) option="$closed_option" name="$CLOSED_STATUS" ;;
-        *) option="$ready_option" name="$READY_STATUS" ;;
-    esac
     gh api graphql -f project="$project_id" -f item="$item_id" -f field="$field_id" -f option="$option" -f query='
         mutation($project: ID!, $item: ID!, $field: ID!, $option: String!) {
             updateProjectV2ItemFieldValue(input: {
@@ -59,7 +56,41 @@ set_status() {
                 value: {singleSelectOptionId: $option}
             }) { projectV2Item { id } }
         }' > /dev/null
-    echo "$pr_id: $name"
+    echo "$content_id: $name"
+}
+
+if [ "${1:-}" = --issue ] || [ "${1:-}" = --all-open-issues ]; then
+    issue_option="$(option_id "$ISSUE_STATUS")"
+    if [ "$1" = --issue ]; then
+        [ $# -eq 2 ] || { echo "Usage: $0 --issue <issue-node-id>" >&2; exit 1; }
+        add_with_status "$2" "$issue_option" "$ISSUE_STATUS"
+        exit 0
+    fi
+    # Issues already on the board (added by hand, by the project's auto-add workflow or by a repo's workflow)
+    # keep their Status.
+    gh api graphql --paginate -f q="org:$ORG is:issue is:open archived:false" -f query='
+        query($q: String!, $endCursor: String) {
+            search(query: $q, type: ISSUE, first: 100, after: $endCursor) {
+                pageInfo { hasNextPage endCursor }
+                nodes { ... on Issue { id projectItems(first: 100) { nodes { project { id } } } } }
+            }
+        }' --jq '.data.search.nodes[] | select(.id != null)' |
+    jq -r --arg project "$project_id" 'select([.projectItems.nodes[].project.id] | index($project) | not) | .id' |
+    while read -r issue_id; do add_with_status "$issue_id" "$issue_option" "$ISSUE_STATUS"; done
+    exit 0
+fi
+
+draft_option="$(option_id "$DRAFT_STATUS")"
+ready_option="$(option_id "$READY_STATUS")"
+closed_option="$(option_id "$CLOSED_STATUS")"
+
+set_status() {
+    local pr_id="$1" state="$2"
+    case "$state" in
+        true) add_with_status "$pr_id" "$draft_option" "$DRAFT_STATUS" ;;
+        closed) add_with_status "$pr_id" "$closed_option" "$CLOSED_STATUS" ;;
+        *) add_with_status "$pr_id" "$ready_option" "$READY_STATUS" ;;
+    esac
 }
 
 if [ "${1:-}" = --all-open ]; then
@@ -72,6 +103,6 @@ if [ "${1:-}" = --all-open ]; then
         }' --jq '.data.search.nodes[] | "\(.id) \(.isDraft)"' |
     while read -r pr_id draft; do set_status "$pr_id" "$draft"; done
 else
-    [ $# -eq 2 ] || { echo "Usage: $0 <pr-node-id> <true|false|closed> | --all-open" >&2; exit 1; }
+    [ $# -eq 2 ] || { echo "Usage: $0 <pr-node-id> <true|false|closed> | --all-open | --issue <issue-node-id> | --all-open-issues" >&2; exit 1; }
     set_status "$1" "$2"
 fi
