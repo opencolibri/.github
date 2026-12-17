@@ -2,11 +2,11 @@
 # "In Progress" while a pull request is a draft, "In Review" once it is ready for review.
 #
 # Run it by hand to put every open pull request of the org on the board. Each repo moves its own
-# pull requests with .github/workflows/project-board.yml (copy workflow-templates/project-board.yml):
+# pull requests (and issues) with .github/workflows/project-board.yml (copy workflow-templates/project-board.yml):
 # a copy runs in each repo, so the board does not depend on calls between repos.
 #
 # Needs the variable PROJECT_APP_CLIENT_ID and the secret PROJECT_APP_PRIVATE_KEY of the GitHub App
-# opencolibri-project-board ("Organization projects: read and write", "Pull requests: read"): set on the org
+# opencolibri-project-board ("Organization projects: read and write", "Pull requests: read", "Issues: read"): set on the org
 # for public repos, and on each private repo (GitHub Free does not share org secrets with private repos).
 name: Project board status
 

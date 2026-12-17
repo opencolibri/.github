@@ -1,4 +1,4 @@
 {
     "name": "Project board",
-    "description": "Puts pull requests on the opencolibri project board: In Progress while a draft, In Review once ready for review."
+    "description": "Puts pull requests and issues on the opencolibri project board: pull requests In Progress while a draft, In Review once ready for review, Done once closed; issues in Todo."
 }
