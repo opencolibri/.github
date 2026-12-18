@@ -1,7 +1,7 @@
 # RFC 0006: Two tiers of support, maintainers and supporters
 
 - **Author:** @stlgaits
-- **Pull request:** #
+- **Pull request:** #29
 - **Status:** Proposed
 
 ## Summary
