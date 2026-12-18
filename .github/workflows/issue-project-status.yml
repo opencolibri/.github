@@ -1,12 +1,15 @@
 # Puts the open issues of every opencolibri repo on the project board (https://github.com/orgs/opencolibri/projects/1)
 # in "Todo". Issues already on the board keep their Status.
+# Also catches the pull requests the repo workflows miss: pull requests from forks (they get no secrets, so the
+# workflow of their repo skips them) follow their draft state and move to Done once closed; open pull requests of the
+# repos without the workflow are added.
 #
-# Each repo adds its new issues with .github/workflows/project-board.yml (copy workflow-templates/project-board.yml);
-# this scheduled run catches the repos without it and the issues opened before it. The project's built-in
+# Each repo adds its new issues and pull requests with .github/workflows/project-board.yml (copy
+# workflow-templates/project-board.yml); this scheduled run catches the repos without it and the issues opened before it. The project's built-in
 # "Auto-add to project" workflow covers one repo only on GitHub Free.
 #
 # Needs the variable PROJECT_APP_CLIENT_ID and the secret PROJECT_APP_PRIVATE_KEY of the GitHub App
-# opencolibri-project-board ("Organization projects: read and write", "Issues: read").
+# opencolibri-project-board ("Organization projects: read and write", "Issues: read", "Pull requests: read").
 name: Project board issues
 
 on:
@@ -35,3 +38,7 @@ jobs:
                 env:
                     GH_TOKEN: ${{ steps.token.outputs.token }}
                 run: scripts/set-pr-project-status.sh --all-open-issues
+            -   name: Put the pull requests from forks and the missing ones on the board
+                env:
+                    GH_TOKEN: ${{ steps.token.outputs.token }}
+                run: scripts/set-pr-project-status.sh --catch-up-prs
