@@ -12,7 +12,7 @@ OpenColibri lists two kinds of backers, in two separate places. **Maintainers**,
 
 The manifesto says that a partner's logo on the site means it shares the work of maintaining the packages. That leaves no place for a company that believes in the project, uses it, or wants to be seen next to it, but has no time to maintain anything.
 
-Example: when we asked agencies to be listed as partners, two of them declined in the same week. Neither doubted the project. Both said they had no capacity to take part now, and that being listed would be a lie. One feared that its involvement would do more harm than good. Both wanted to keep the door open and to follow the project. With one tier, the answer to "can we list you?" is yes or no, and we lose the ones who say no for lack of time.
+Example: when we asked agencies to be listed as partners, two of them declined in the same week. Neither doubted the project. Both said they had no capacity to take part now, and that being listed would be a lie. Both wanted to keep the door open and to follow the project. With one tier, the answer to "can we list you?" is yes or no, and we lose the ones who say no for lack of time.
 
 The opposite risk is just as real. A well-known company name reassures the stores and the individuals who adopt a package, but in many projects the maintenance rests on one person behind that name. A logo wall that does not tell who does the work hides the bus factor that the manifesto wants to remove.
 
