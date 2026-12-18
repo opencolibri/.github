@@ -7,6 +7,8 @@
 # Usage:
 #   scripts/set-pr-project-status.sh <pr-node-id> <true|false|closed>   # one pull request (node id, draft or closed)
 #   scripts/set-pr-project-status.sh --all-open                  # every open pull request of the org
+#   scripts/set-pr-project-status.sh --catch-up-prs              # what the repo workflows miss: pull requests from forks,
+#                                                                # and open pull requests not on the board yet
 #   scripts/set-pr-project-status.sh --issue <issue-node-id>     # one issue, set to "Todo"
 #   scripts/set-pr-project-status.sh --all-open-issues           # every open issue of the org not on the board yet
 #
@@ -93,7 +95,27 @@ set_status() {
     esac
 }
 
-if [ "${1:-}" = --all-open ]; then
+if [ "${1:-}" = --catch-up-prs ]; then
+    # The workflow of each repo skips pull requests from forks (they get no secrets) and does not run in the repos
+    # without it. Open pull requests from forks follow their draft state; the others are only added when missing, so
+    # their Status stays as the repo workflow (or a person) set it. Pull requests from forks closed since yesterday
+    # move to Done.
+    since="$(date -u -d yesterday +%Y-%m-%d 2>/dev/null || date -u -v-1d +%Y-%m-%d)"
+    for q in "org:$ORG is:pr is:open archived:false" "org:$ORG is:pr is:closed archived:false closed:>=$since"; do
+        gh api graphql --paginate -f q="$q" -f query='
+            query($q: String!, $endCursor: String) {
+                search(query: $q, type: ISSUE, first: 100, after: $endCursor) {
+                    pageInfo { hasNextPage endCursor }
+                    nodes { ... on PullRequest { id isDraft state isCrossRepository projectItems(first: 100) { nodes { project { id } } } } }
+                }
+            }' --jq '.data.search.nodes[] | select(.id != null)' |
+        jq -r --arg project "$project_id" '
+            ([.projectItems.nodes[].project.id] | index($project) != null) as $on_board
+            | if .state == "OPEN" then select(.isCrossRepository or ($on_board | not)) | "\(.id) \(.isDraft)"
+              else select(.isCrossRepository) | "\(.id) closed" end' |
+        while read -r pr_id state; do set_status "$pr_id" "$state"; done
+    done
+elif [ "${1:-}" = --all-open ]; then
     gh api graphql --paginate -f q="org:$ORG is:pr is:open archived:false" -f query='
         query($q: String!, $endCursor: String) {
             search(query: $q, type: ISSUE, first: 100, after: $endCursor) {
@@ -103,6 +125,6 @@ if [ "${1:-}" = --all-open ]; then
         }' --jq '.data.search.nodes[] | "\(.id) \(.isDraft)"' |
     while read -r pr_id draft; do set_status "$pr_id" "$draft"; done
 else
-    [ $# -eq 2 ] || { echo "Usage: $0 <pr-node-id> <true|false|closed> | --all-open | --issue <issue-node-id> | --all-open-issues" >&2; exit 1; }
+    [ $# -eq 2 ] || { echo "Usage: $0 <pr-node-id> <true|false|closed> | --all-open | --catch-up-prs | --issue <issue-node-id> | --all-open-issues" >&2; exit 1; }
     set_status "$1" "$2"
 fi
