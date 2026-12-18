@@ -19,3 +19,4 @@ A small change inside one repo needs no RFC: open a pull request in that repo.
 | [0003](0003-agent-rules.md) | Agent rules | Proposed | - |
 | [0004](0004-two-factor-authentication.md) | Two-factor authentication | Passed | 2026-12-03 |
 | [0005](0005-admin-repo.md) | A private repo for admin work | Passed | 2026-11-17 |
+| [0006](0006-support-tiers.md) | Two tiers of support | Proposed | - |
